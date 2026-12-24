@@ -1696,6 +1696,10 @@ def render_readme(profile: dict, ctx: dict) -> str:
 
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/avatar-round.png" width="128" alt="dwgx" />
+
+<br/>
+
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Noto+Serif+SC&weight=600&size=22&pause=1200&color={UI_SAKURA.lstrip('#')}&center=true&vCenter=true&random=false&width=620&lines=%E4%B9%9F%E8%AE%B8%E6%88%91%E5%B0%B1%E6%98%AFdwgx;WindsurfAPI+%C2%B7+KiroStudio+%C2%B7+ORIGIN;injected+into+process)](https://dwgx.github.io)
 
 <p>
@@ -2221,6 +2225,8 @@ def main() -> int:
     if relief:
         (SVG.parent / "contribution-relief.svg").write_text(relief, encoding="utf-8")
     if profile.get("neofetch", {}).get("enabled"):
+        ctx["card"] = profile_card.collect(
+            login, token, api_graphql, repos, extra.get("followers"))
         profile_card.write_assets(profile, ctx, SVG.parent)
     README.write_text(render_readme(profile, ctx).rstrip() + "\n", encoding="utf-8")
     print(f"wrote {README.relative_to(ROOT)}")

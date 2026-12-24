@@ -16,24 +16,53 @@ note = "也许我就是dwgx"
 
 [neofetch]
 enabled = true
+# 主页顶部那张卡。一行一条 ["名字", "内容"]，[] 是空行；内容放不下会自动换到下一行。
+# {days} 是从 born 算起的天数，{stars:仓库名} 读 GitHub 实时星数。改这里就行，不用动脚本。
+# GitHub 数据那一段（仓库、星、贡献、关注、活跃度、最近推送）由生成器自己拼。
+closing = "也许我就是dwgx"
 
-# Character grids and tone maps are kept under scripts/profile_portraits/.
+[[neofetch.section]]
+rows = [
+  ["OS", "Windows 11 · Debian 13 · macOS"],
+  ["Uptime", "{days} days"],
+  ["Host", "ROG Strix G18 · Ultra 9 · RTX 5070 Ti"],
+  ["Worker", "homecloud · R5-5600 · RTX 3060"],
+  ["Locale", "Kobe, JP · UTC+09:00"],
+  [],
+  ["Languages.Code", "JS, TS, Go, Rust, C#, Python, C++, Java"],
+  ["Agents", "dwgx"],
+  ["Interests", "VRChat RE · Minecraft · 東方 · VR"],
+]
 
-# ORIGIN is read from [flagship]. These rows follow it in display order.
-[[neofetch.project]]
-name = "VEX"
-title = "Systems language targeting Windows x64"
-card_title = "Systems language for Windows x64"
-card_detail = "Native compiler · self-hosted"
-card_compact_detail = true
-link_label = "VEX · Organization"
+[[neofetch.section]]
+title = "Building"
+rows = [
+  ["ORIGIN", "World protocol · causal history · replay"],
+  ["VEX", "Self-hosted systems language · Win x64"],
+  ["WindsurfAPI", "Multi-protocol gateway · ★ {stars:WindsurfAPI}"],
+]
+
+[[neofetch.section]]
+title = "Contact"
+rows = [
+  ["Web", "genesis.wiki · dwgx.github.io"],
+  ["Blog", "blog.dwgx.top"],
+  ["Bilibili", "space.bilibili.com/1452905012"],
+  ["YouTube", "@dwgx1337"],
+  ["Discord", "dwgx1337"],
+]
+
+# 卡片下面那一行可点的链接（图片里的字点不了）。
+[[neofetch.link]]
+label = "ORIGIN"
+url = "https://genesis.wiki"
+
+[[neofetch.link]]
+label = "VEX"
 url = "https://github.com/origin-realm"
 
-[[neofetch.project]]
-name = "WindsurfAPI"
-title = "Multi-protocol gateway for Windsurf and Devin"
-card_title = "Multi-protocol gateway for Windsurf / Devin"
-card_detail = "Chat, Responses, Messages and Gemini"
+[[neofetch.link]]
+label = "WindsurfAPI"
 url = "https://github.com/dwgx/WindsurfAPI"
 
 # Owner 本人的话，短句、中英混排、不加标点。2026-10-02 起页面上不再印这一块
@@ -244,8 +273,6 @@ genesis = "https://genesis.wiki"
 name = "ORIGIN"
 kicker = "The Root Source"
 title = "World protocol · causal history · replay"
-card_title = "World protocol and reference runtime"
-card_detail = "Causal history and replay verification"
 blurb = "Declare a world, let change happen under its laws, and preserve cause and result in replayable history."
 url = "https://genesis.wiki"
 zh_tagline = "万物有其源。变化有其因。"

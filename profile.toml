@@ -14,6 +14,28 @@ alias = "dwgx · 帝王尬笑"
 from = "Kobe"
 note = "也许我就是dwgx"
 
+[neofetch]
+enabled = true
+
+# Character grids and tone maps are kept under scripts/profile_portraits/.
+
+# ORIGIN is read from [flagship]. These rows follow it in display order.
+[[neofetch.project]]
+name = "VEX"
+title = "Systems language targeting Windows x64"
+card_title = "Systems language for Windows x64"
+card_detail = "Native compiler · self-hosted"
+card_compact_detail = true
+link_label = "VEX · Organization"
+url = "https://github.com/origin-realm"
+
+[[neofetch.project]]
+name = "WindsurfAPI"
+title = "Multi-protocol gateway for Windsurf and Devin"
+card_title = "Multi-protocol gateway for Windsurf / Devin"
+card_detail = "Chat, Responses, Messages and Gemini"
+url = "https://github.com/dwgx/WindsurfAPI"
+
 # Owner 本人的话，短句、中英混排、不加标点。2026-10-02 起页面上不再印这一块
 # （顶栏改成他自己的签名）；文字留在这里当素材，删掉是 Owner 的决定。
 [voice]
@@ -214,7 +236,6 @@ bili_mid = "1452905012"
 qq = "https://user.qzone.qq.com/136666451/"
 discord = "https://discord.com/users/1284670281926967336"
 discord_id = "1284670281926967336"
-qq_avatar = "https://q1.qlogo.cn/g?b=qq&nk=136666451&s=640"
 genesis = "https://genesis.wiki"
 
 # ORIGIN 公共文案：世界协议 / 法则 / 因果记录 / 历史回放。
@@ -223,6 +244,8 @@ genesis = "https://genesis.wiki"
 name = "ORIGIN"
 kicker = "The Root Source"
 title = "World protocol · causal history · replay"
+card_title = "World protocol and reference runtime"
+card_detail = "Causal history and replay verification"
 blurb = "Declare a world, let change happen under its laws, and preserve cause and result in replayable history."
 url = "https://genesis.wiki"
 zh_tagline = "万物有其源。变化有其因。"

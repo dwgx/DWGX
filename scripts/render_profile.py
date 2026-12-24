@@ -24,6 +24,7 @@ import ami  # noqa: E402
 import ami_book  # noqa: E402
 import ink_panels_ami  # noqa: E402  (INK LAB panels)
 import ink_panels_deep  # noqa: E402  (INK LAB panels)
+import profile_card  # noqa: E402
 import profile_extras  # noqa: E402
 from profile_theme import THEME, CLASSIC_REF, CLASSIC_STATIC_ASSETS
 
@@ -921,7 +922,7 @@ def project_card(pin: dict, repos: dict[str, dict], tags: dict[str, str]) -> str
         f'<p>{esc(str(pin.get("role") or ""))}</p>\n'
         f'<p>{facet_html(str(pin.get("form") or ""), list(pin.get("items") or []))}'
         f"<br /><sub>{line}</sub></p>\n"
-        f'<p><a href="{url}">打开项目 →</a></p>\n'
+        f'<p><a href="{url}">Open project →</a></p>\n'
         "</td>"
     )
 
@@ -950,7 +951,7 @@ def render_legacy_pins(profile: dict, repos: dict[str, dict]) -> str:
     table = "<table>\n" + "\n".join(rows) + "\n</table>"
     return (
         "<details>\n"
-        "<summary>ASCII 卡片 · 归档</summary>\n\n"
+        "<summary>Archived ASCII cards</summary>\n\n"
         f"{table}\n\n"
         "</details>"
     )
@@ -1424,11 +1425,11 @@ def today_svg(host: str, extra: dict) -> str:
 
 def render_profile_nav() -> str:
     items = [
-        ("#user-content-dwgxcfg", "配置"),
+        ("#user-content-dwgxcfg", "Configuration"),
         ("#user-content-origingenesis", "ORIGIN"),
-        ("#user-content-pinned", "项目"),
+        ("#user-content-pinned", "Projects"),
         ("#user-content-featured", "幻想万華鏡"),
-        ("#user-content-eventlog", "留言"),
+        ("#user-content-eventlog", "Guestbook"),
     ]
     links = " / ".join(f'<a href="{href}">{label}</a>' for href, label in items)
     return f'<p align="center"><samp>〔 {links} 〕</samp></p>'
@@ -1587,7 +1588,7 @@ flowchart LR
 {flow}
 ```
 
-| 概念索引 | 含义 |
+| Concept | Meaning |
 | :-- | :-- |
 {rows}
 
@@ -1596,7 +1597,7 @@ flowchart LR
 这四项是介绍用的概念索引，不是四个同名 API，也不是固定调用顺序。
 
 <details>
-<summary>当前在推进什么 / 更远的方向</summary>
+<summary>Current work / Longer-term direction</summary>
 
 {now}
 
@@ -1604,26 +1605,26 @@ flowchart LR
 
 </details>
 
-[打开 genesis.wiki →]({url})"""
+[Open genesis.wiki →]({url})"""
 
 
 def render_bbs_entry(gb: int, sign_href: str) -> str:
     """BBS entry block, placed inside the existing `event.log` section."""
     reply = sign_href if gb else "https://github.com/dwgx/DWGX/issues"
     thread = f"https://github.com/dwgx/DWGX/issues/{gb}" if gb else reply
-    guest_label = f"回复 #{gb}" if gb else "打开 Issues"
-    tail = f"[打开 Event Log #{gb}]({thread})" if gb else "[打开 Issues]({})".format(thread)
+    guest_label = f"Reply to #{gb}" if gb else "Open Issues"
+    tail = f"[Open Event Log #{gb}]({thread})" if gb else f"[Open Issues]({thread})"
     return f"""留言，讨论，还有边做边写的记录。
 
-| 频道 | 放什么 | 入口 |
+| Channel | Purpose | Link |
 | :-- | :-- | :-- |
 | `GUESTBOOK` | 留一句话 | [{guest_label}]({reply}) |
-| `TALK` | 聊问题、交换想法 | [打开 Issues](https://github.com/dwgx/DWGX/issues) |
-| `DEVLOG` | 开发记录 | [在 Issues 里写一篇](https://github.com/dwgx/DWGX/issues) |
-| `PATCHES` | 改动与审阅 | [主页仓库的 PR](https://github.com/dwgx/DWGX/pulls) |
+| `TALK` | 聊问题、交换想法 | [Open Issues](https://github.com/dwgx/DWGX/issues) |
+| `DEVLOG` | 开发记录 | [Write in Issues](https://github.com/dwgx/DWGX/issues) |
+| `PATCHES` | 改动与审阅 | [Profile pull requests](https://github.com/dwgx/DWGX/pulls) |
 
 <details>
-<summary>写 DEVLOG / 使用约定</summary>
+<summary>Writing a DEVLOG / Guidelines</summary>
 
 一个问题或一个阶段开一篇：写清这次想解决什么、改了什么、看到了什么结果、还不确定什么。代码改动留在所属项目仓库，这里链接原 PR 或做复盘。
 
@@ -1651,44 +1652,6 @@ def stamp_row() -> str:
         for key, word in (("stamp-bios", "BIOS"), ("stamp-ascii", "ASCII"),
                           ("stamp-touhou", "TOUHOU"), ("stamp-dwgx", "DWGX"))
     )
-
-
-# GitHub strips user `style` attributes (RESEARCH-github-readme-native-2026-10-02
-# §1.3: `style="border-radius:50%"` is gone in the rendered page and replaced with
-# GitHub's own `max-width: 100%`). The circle has to be in the pixels instead.
-def avatar_img() -> str:
-    src = links_qq_avatar()
-    out = ROOT / "assets" / "avatar-round.png"
-    cached = _round_avatar(src, out)
-    return (f'<img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/'
-            f'avatar-round.png" width="128" alt="dwgx" />') if cached else (
-            f'<img src="{src}" width="128" alt="dwgx" />')
-
-
-def links_qq_avatar() -> str:
-    return str((load_profile().get("links") or {}).get("qq_avatar") or "")
-
-
-def _round_avatar(src: str, out: pathlib.Path) -> bool:
-    """Mask the avatar into a circle once; never let a remote fetch fail the render."""
-    try:
-        import io
-        import urllib.request
-        from PIL import Image, ImageDraw
-        with urllib.request.urlopen(src, timeout=20) as r:
-            raw = r.read()
-        im = Image.open(io.BytesIO(raw)).convert("RGBA").resize((256, 256), Image.LANCZOS)
-        mask = Image.new("L", (256, 256), 0)
-        ImageDraw.Draw(mask).ellipse((2, 2, 253, 253), fill=255)
-        im.putalpha(mask)
-        buf = io.BytesIO()
-        im.save(buf, "PNG", optimize=True)
-        data = buf.getvalue()
-        if not out.exists() or out.read_bytes() != data:
-            out.write_bytes(data)
-        return True
-    except Exception:
-        return False
 
 
 def render_readme(profile: dict, ctx: dict) -> str:
@@ -1722,19 +1685,16 @@ def render_readme(profile: dict, ctx: dict) -> str:
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/output/github-contribution-grid-snake.svg" />
   <img alt="dwgx contribution snake" src="https://raw.githubusercontent.com/dwgx/DWGX/output/github-contribution-grid-snake.svg" width="100%" />
 </picture>"""
+    intro = profile_card.readme(profile) if profile.get("neofetch", {}).get("enabled") else ""
     text = f"""<!-- ════════════════════════════════════════════════════════════════ -->
 <!--  dwgx.menu  v{profile.get('version','2.2')}  ·  generated {today} {stamp} JST          -->
 <!--  source: profile.toml  ·  renderer: scripts/render_profile.py     -->
 <!-- ════════════════════════════════════════════════════════════════ -->
-{ornament('hero', 'DWGX · 手写签名')}
+{intro}{ornament('hero', 'DWGX · 手写签名')}
 
 <img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/bios-header.png" width="100%" alt="dwgx.menu · AMIBIOS POST" />
 
 <div align="center">
-
-{avatar_img()}
-
-<br/>
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Noto+Serif+SC&weight=600&size=22&pause=1200&color={UI_SAKURA.lstrip('#')}&center=true&vCenter=true&random=false&width=620&lines=%E4%B9%9F%E8%AE%B8%E6%88%91%E5%B0%B1%E6%98%AFdwgx;WindsurfAPI+%C2%B7+KiroStudio+%C2%B7+ORIGIN;injected+into+process)](https://dwgx.github.io)
 
@@ -1963,7 +1923,7 @@ from  = {ship.get('came', 'MC clients')}
 
 <br/><br/>
 
-[影像 / 作品 →]({links['bilibili']}) · [演示 / 留档 →]({links['youtube']})
+[Videos / Works →]({links['bilibili']}) · [Demos / Archive →]({links['youtube']})
 
 </div>
 
@@ -2077,7 +2037,7 @@ from  = {ship.get('came', 'MC clients')}
 <a href="https://dwgx.github.io/WindsurfAPI/HISTORY-LEDGER-VIZ.html"><img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/exp-ticket-ledger.svg" width="260" alt="WindsurfAPI 开发账本 — public reading destination" /></a>
 <a href="{genesis}"><img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/exp-ticket-genesis.svg" width="260" alt="ORIGIN 文档 — public reading destination" /></a>
 </p>
-<p align="center"><sub>笔记 · 开发记录 · 世界文档</sub></p>
+<p align="center"><sub>Notes · Development history · World documentation</sub></p>
 
 {ornament('rail-08', 'BBS GUESTBOOK')}
 
@@ -2260,6 +2220,8 @@ def main() -> int:
     relief = profile_extras.contribution_relief(calendar)
     if relief:
         (SVG.parent / "contribution-relief.svg").write_text(relief, encoding="utf-8")
+    if profile.get("neofetch", {}).get("enabled"):
+        profile_card.write_assets(profile, ctx, SVG.parent)
     README.write_text(render_readme(profile, ctx).rstrip() + "\n", encoding="utf-8")
     print(f"wrote {README.relative_to(ROOT)}")
     print(f"wrote {SVG.relative_to(ROOT)}")

@@ -28,10 +28,17 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
 
       - name: commit & push
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile-3d-contrib/
-          git commit -m "chore: update 3d contribution svg" || echo "no changes"
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          else
+            test "$?" -eq 1
+          fi
+          git commit -m "chore: update 3d contribution svg"
           git pull --rebase origin main
-          git push
+          git push origin HEAD:main

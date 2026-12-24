@@ -2,6 +2,19 @@
 <!--  dwgx.menu  v2.14  ·  generated 2026-12-24 16:54 JST          -->
 <!--  source: profile.toml  ·  renderer: scripts/render_profile.py     -->
 <!-- ════════════════════════════════════════════════════════════════ -->
+<picture>
+  <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-mobile-dark.svg?t=1798098885" />
+  <source media="(max-width: 820px)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-mobile-light.svg?t=1798098885" />
+  <source media="(max-width: 1199px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-tablet-dark.svg?t=1798098885" />
+  <source media="(max-width: 1199px)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-tablet-light.svg?t=1798098885" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-desktop-dark.svg?t=1798098885" />
+  <img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/profile-card-desktop-light.svg?t=1798098885" width="100%" alt="dwgx, character portrait, public GitHub statistics, and current projects" />
+</picture>
+
+<a href="https://genesis.wiki">ORIGIN</a> · <a href="https://github.com/origin-realm">VEX · Organization</a> · <a href="https://github.com/dwgx/WindsurfAPI">WindsurfAPI</a>
+
+---
+
 <!-- DWGX-ORNAMENT:hero:BEGIN -->
 <p align="center">
 <img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/ink-hero.svg?t=1798098885" width="100%" alt="DWGX · 手写签名" />
@@ -11,10 +24,6 @@
 <img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/bios-header.png?t=1798098885" width="100%" alt="dwgx.menu · AMIBIOS POST" />
 
 <div align="center">
-
-<img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/avatar-round.png?t=1798098885" width="128" alt="dwgx" />
-
-<br/>
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Noto+Serif+SC&weight=600&size=22&pause=1200&color=A8452C&center=true&vCenter=true&random=false&width=620&lines=%E4%B9%9F%E8%AE%B8%E6%88%91%E5%B0%B1%E6%98%AFdwgx;WindsurfAPI+%C2%B7+KiroStudio+%C2%B7+ORIGIN;injected+into+process)](https://dwgx.github.io)
 
@@ -48,7 +57,7 @@
 </p>
 <!-- DWGX-ORNAMENT:boot-menu:END -->
 
-<p align="center"><samp>〔 <a href="#user-content-dwgxcfg">配置</a> / <a href="#user-content-origingenesis">ORIGIN</a> / <a href="#user-content-pinned">项目</a> / <a href="#user-content-featured">幻想万華鏡</a> / <a href="#user-content-eventlog">留言</a> 〕</samp></p>
+<p align="center"><samp>〔 <a href="#user-content-dwgxcfg">Configuration</a> / <a href="#user-content-origingenesis">ORIGIN</a> / <a href="#user-content-pinned">Projects</a> / <a href="#user-content-featured">幻想万華鏡</a> / <a href="#user-content-eventlog">Guestbook</a> 〕</samp></p>
 
 ---
 
@@ -183,7 +192,7 @@ flowchart LR
   REPLAY["对保留的历史进行一致性核验"]
 ```
 
-| 概念索引 | 含义 |
+| Concept | Meaning |
 | :-- | :-- |
 | `DECLARE` | 定义世界可以发生什么 |
 | `RESOLVE` | 在约束内处理变化 |
@@ -197,7 +206,7 @@ flowchart LR
 这四项是介绍用的概念索引，不是四个同名 API，也不是固定调用顺序。
 
 <details>
-<summary>当前在推进什么 / 更远的方向</summary>
+<summary>Current work / Longer-term direction</summary>
 
 当前围绕世界声明、执行内核、因果记录和重放核验推进。更完整的生命、生态、社会与文明演化，是继续研究的方向，不是已完成的功能清单。
 
@@ -205,7 +214,7 @@ flowchart LR
 
 </details>
 
-[打开 genesis.wiki →](https://genesis.wiki)
+[Open genesis.wiki →](https://genesis.wiki)
 
 ---
 
@@ -226,14 +235,14 @@ flowchart LR
 <h4><a href="https://github.com/dwgx/vrchat-il2cpp-re">vrchat-il2cpp-re</a></h4>
 <p>VRChat IL2CPP 结构与逆向笔记：类、方法、字段索引。</p>
 <p><code>classes</code> <code>methods</code> <code>fields</code><br /><sub>Unity / IL2CPP · C# · ★41</sub></p>
-<p><a href="https://github.com/dwgx/vrchat-il2cpp-re">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/vrchat-il2cpp-re">Open project →</a></p>
 </td>
 <td width="50%" valign="top" align="left">
 <p><samp>02 / 协议网关</samp></p>
 <h4><a href="https://github.com/dwgx/KiroStudio">KiroStudio</a></h4>
 <p>Kiro / AWS Q 网关，支持 Anthropic Messages、凭据池和管理面板。</p>
 <p><samp>Messages → Gateway → Kiro</samp><br /><sub>proto-bridge + pool · Rust · ★20 · v1.2.5</sub></p>
-<p><a href="https://github.com/dwgx/KiroStudio">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/KiroStudio">Open project →</a></p>
 </td>
 </tr>
 <tr>
@@ -242,14 +251,14 @@ flowchart LR
 <h4><a href="https://github.com/dwgx/WindsurfAPI">WindsurfAPI</a></h4>
 <p>Windsurf / Devin 多协议网关：Chat、Responses、Messages、Gemini。</p>
 <p><code>Chat</code> · <code>Responses</code> · <code>Messages</code> · <code>Gemini</code><br /><sub>multi-protocol · zero-dep · JavaScript · ★3,159 · v4.0.2</sub></p>
-<p><a href="https://github.com/dwgx/WindsurfAPI">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/WindsurfAPI">Open project →</a></p>
 </td>
 <td width="50%" valign="top" align="left">
 <p><samp>04 / 终端工具</samp></p>
 <h4><a href="https://github.com/dwgx/SmartCLI">SmartCLI</a></h4>
 <p>读取终端画面，执行操作，再检查结果。PTY + pyte。</p>
 <p><samp>$ read → act → confirm</samp><br /><sub>PTY + pyte · Python · ★5</sub></p>
-<p><a href="https://github.com/dwgx/SmartCLI">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/SmartCLI">Open project →</a></p>
 </td>
 </tr>
 <tr>
@@ -258,14 +267,14 @@ flowchart LR
 <h4><a href="https://github.com/dwgx/MCPClient">MCPClient</a></h4>
 <p>Minecraft 1.8.9 的 MCP 接口，带 7 层 NT 风格权限内核。</p>
 <p><code>mc.1.8.9 client</code><br /><code>mcp.server</code><br /><code>nt.kernel 7L</code><br /><sub>MCP · Java · Java · ★3</sub></p>
-<p><a href="https://github.com/dwgx/MCPClient">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/MCPClient">Open project →</a></p>
 </td>
 <td width="50%" valign="top" align="left">
 <p><samp>06 / 桌面工具</samp></p>
 <h4><a href="https://github.com/dwgx/VRCSM">VRCSM</a></h4>
 <p>VRChat 缓存与配置管理，Windows 桌面工具。</p>
 <p><samp>cache / config / desktop</samp><br /><sub>VRChat / Windows · C++ / TypeScript · ★5 · v0.16.5</sub></p>
-<p><a href="https://github.com/dwgx/VRCSM">打开项目 →</a></p>
+<p><a href="https://github.com/dwgx/VRCSM">Open project →</a></p>
 </td>
 </tr>
 </table>
@@ -275,7 +284,7 @@ flowchart LR
 </div>
 
 <details>
-<summary>ASCII 卡片 · 归档</summary>
+<summary>Archived ASCII cards</summary>
 
 <table>
 <tr>
@@ -539,7 +548,7 @@ flowchart LR
 
 <br/><br/>
 
-[影像 / 作品 →](https://space.bilibili.com/1452905012) · [演示 / 留档 →](https://www.youtube.com/@dwgx1337)
+[Videos / Works →](https://space.bilibili.com/1452905012) · [Demos / Archive →](https://www.youtube.com/@dwgx1337)
 
 </div>
 
@@ -662,7 +671,7 @@ flowchart LR
 <a href="https://dwgx.github.io/WindsurfAPI/HISTORY-LEDGER-VIZ.html"><img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/exp-ticket-ledger.svg?t=1798098885" width="260" alt="WindsurfAPI 开发账本 — public reading destination" /></a>
 <a href="https://genesis.wiki"><img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/exp-ticket-genesis.svg?t=1798098885" width="260" alt="ORIGIN 文档 — public reading destination" /></a>
 </p>
-<p align="center"><sub>笔记 · 开发记录 · 世界文档</sub></p>
+<p align="center"><sub>Notes · Development history · World documentation</sub></p>
 
 <!-- DWGX-ORNAMENT:rail-08:BEGIN -->
 <p align="center">
@@ -685,15 +694,15 @@ flowchart LR
 
 留言，讨论，还有边做边写的记录。
 
-| 频道 | 放什么 | 入口 |
+| Channel | Purpose | Link |
 | :-- | :-- | :-- |
-| `GUESTBOOK` | 留一句话 | [回复 #5](https://github.com/dwgx/DWGX/issues/5#issuecomment-new) |
-| `TALK` | 聊问题、交换想法 | [打开 Issues](https://github.com/dwgx/DWGX/issues) |
-| `DEVLOG` | 开发记录 | [在 Issues 里写一篇](https://github.com/dwgx/DWGX/issues) |
-| `PATCHES` | 改动与审阅 | [主页仓库的 PR](https://github.com/dwgx/DWGX/pulls) |
+| `GUESTBOOK` | 留一句话 | [Reply to #5](https://github.com/dwgx/DWGX/issues/5#issuecomment-new) |
+| `TALK` | 聊问题、交换想法 | [Open Issues](https://github.com/dwgx/DWGX/issues) |
+| `DEVLOG` | 开发记录 | [Write in Issues](https://github.com/dwgx/DWGX/issues) |
+| `PATCHES` | 改动与审阅 | [Profile pull requests](https://github.com/dwgx/DWGX/pulls) |
 
 <details>
-<summary>写 DEVLOG / 使用约定</summary>
+<summary>Writing a DEVLOG / Guidelines</summary>
 
 一个问题或一个阶段开一篇：写清这次想解决什么、改了什么、看到了什么结果、还不确定什么。代码改动留在所属项目仓库，这里链接原 PR 或做复盘。
 
@@ -701,7 +710,7 @@ flowchart LR
 
 </details>
 
-[打开 Event Log #5](https://github.com/dwgx/DWGX/issues/5)
+[Open Event Log #5](https://github.com/dwgx/DWGX/issues/5)
 
 <p align="center">
 <a href="https://github.com/dwgx/DWGX/issues/5#issuecomment-new"><img src="https://raw.githubusercontent.com/dwgx/DWGX/main/assets/sign-log.svg?t=1798098885" height="30" alt="F1 Sign Event Log" /></a>
